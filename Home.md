@@ -1,35 +1,40 @@
-# Safety and Limitations
+# AI Trading System
 
-## This is not a live-trading guide
+An open-source toolkit in development for researching, building, and testing algorithmic trading ideas. It brings together experiments in financial-document research, market data, technical indicators, backtesting, and agent workflows.
 
-The project is early-stage and experimental. The README states that end-to-end workflows, broker connectivity, paper trading, and production safeguards are not yet complete.
+> **Project status: early-stage and experimental.** This is not a production-ready trading platform. The repository does not yet provide a verified, end-to-end installation and trading workflow.
 
-Do not connect real brokerage credentials or use this repository to place live trades.
+## Start here
 
-## Backtest results need independent checking
+- [Project Overview](Project-Overview) — goals, intended users, and current status
+- [Architecture](Architecture) — how the main components fit together
+- [Components](Components) — what each area of the code does
+- [Getting Started](Getting-Started) — how to explore the project safely
+- [Safety and Limitations](Safety-and-Limitations) — important risks and known gaps
+- [Glossary](Glossary) — trading and software terms used in the project
 
-A backtest is only as meaningful as its data and assumptions. Before interpreting results, investigate:
+## What the project explores
 
-- Whether data is complete, correctly timestamped, and adjusted appropriately.
-- Whether signals use only information available at the time.
-- How orders are assumed to execute.
-- Whether transaction costs, taxes, and slippage are included.
-- How the code handles repeated signals, open positions, and missing data.
-- Whether results can be reproduced with the same inputs and settings.
+- **Fundamental research:** parsing financial documents and retrieving relevant passages.
+- **Technical analysis:** storing historical market data and calculating indicators.
+- **Backtesting:** testing strategy logic against historical data.
+- **Agent workflows:** experimenting with an AI agent that can call research and backtesting tools.
+- **Shared utilities:** configuration, model helpers, and data schemas.
 
-A historical result is not a promise or prediction of future performance.
+These are areas of exploration, not a promise that every workflow is complete or ready to use.
 
-## AI output can be wrong
+## A good way to learn the project
 
-An AI agent or language model may produce incomplete or incorrect explanations, strategies, or tool inputs. Verify generated outputs against source data and code. Do not treat generated responses as investment, legal, or financial advice.
+Treat each feature like an experiment:
 
-## Protect credentials and data
+1. Ask a specific question.
+2. Write down what you expect to happen.
+3. Find the code and inputs involved.
+4. Test with safe, non-live data.
+5. Record what happened, what surprised you, and what remains uncertain.
 
-- Never commit API keys, tokens, passwords, account identifiers, or `.env` files.
-- Use least-privilege credentials and broker sandboxes where available.
-- Do not publish private financial data in the repository, wiki, issues, or test fixtures.
-- Do not paste secrets into prompts or logs.
+For example: *“How does the backtester handle a sell signal when there was no earlier buy signal?”*
 
-## Configuration and maturity
+## Safety note
 
-Some repository paths are specific to a developer’s machine. The root dependency file is empty, and a complete installation process has not been verified. Individual modules may require configuration or fixes before they can run.
+This repository is for research and development. Backtest results are not proof of future performance or investment advice. Do not commit API keys, tokens, account details, `.env` files, or private financial data. Do not use the project to place live trades.
